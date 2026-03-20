@@ -16,3 +16,13 @@ quiz.add_question(Question(
     ["3", "4", "5", "6"],
     "4"
 ))
+
+quiz.add_question(Question(
+    "Which language is used for web apps?",
+    ["Python", "HTML", "JavaScript", "All of the above"],
+    "All of the above"
+))
+
+@app.route('/')
+def index():
+    return render_template('index.html')
