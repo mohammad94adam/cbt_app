@@ -28,3 +28,6 @@ Users can:
 - models.py → classes
 - app.py → Flask app
 - templates/ → HTML pages
+
+## author
+mohamadou adamou
