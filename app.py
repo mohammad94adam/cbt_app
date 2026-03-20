@@ -26,3 +26,27 @@ quiz.add_question(Question(
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/quiz', methods=['GET', 'POST'])
+def take_quiz():
+    if request.method == 'POST':
+        answers = []
+
+        for i in range(len(quiz.questions)):
+            answer = request.form.get(f"q{i}")
+            answers.append(answer)
+
+        score = quiz.calculate_score(answers)
+
+        return render_template(
+            'result.html',
+            score=score,
+            total=len(quiz.questions),
+            time=quiz.submitted_at
+        )
+
+    return render_template('quiz.html', questions=quiz.questions)
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
