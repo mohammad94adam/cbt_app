@@ -3,3 +3,22 @@
 <head>
     <title>Quiz</title>
 </head>
+<body>
+    <h1>Answer the Questions</h1>
+
+    <form method="POST">
+        {% for q in questions %}
+            <p>{{ q.question }}</p>
+
+            {% for option in q.options %}
+                <input type="radio" name="q{{ loop.parent.index0 }}" value="{{ option }}" required>
+                {{ option }}<br>
+            {% endfor %}
+
+            <br>
+        {% endfor %}
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
